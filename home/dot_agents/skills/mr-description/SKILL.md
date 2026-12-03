@@ -1,7 +1,7 @@
 ---
 name: mr-description
 description: >
-  Generate MR title + body as a communication artifact: conventional commit title, then
+  Generate a conventional MR title with a Jira key suffix for single-ticket MRs, then
   Summary / Changes / Testing, plus a deployment checklist when needed. Changes grouped by feature with rationale only
   when non-obvious; Testing gives steps with expected outcomes. Emphasis adapts to change
   type. Diffs against the intended MR target. Prints raw
@@ -25,7 +25,7 @@ cut. A reviewer opens the diff for detail — the body orients, it does not tran
 ## Structure
 
 ```
-<type>(<optional scope>): <description>
+<type>(<optional scope>): <description> (<Jira key for a single-ticket MR>)
 
 ## Summary
 <1-2 sentences: what this does and why. Lead with the outcome. Embed the issue link inline here, e.g. "... ([ABC-366](<tracker-url>/ABC-366)).">
@@ -93,7 +93,7 @@ Keep the structure above; shift the stress:
 
 ## Rules
 
-- Title: read [commit-msg](../commit-msg/SKILL.md) and follow its subject rules: required conventional type, optional lower-case noun scope, imperative lower-case description, no trailing period or ticket references, at most 100 characters. Choose the type from the MR's complete branch diff against its target, rather than the working tree. Apply commit-msg to the title only; retain this skill's MR body structure and issue links. GitLab's Draft prefix is separate from the conventional title.
+- Title: read [commit-msg](../commit-msg/SKILL.md) and use its conventional subject format. Choose the type from the MR's complete branch diff against its target. If the MR addresses exactly one verified Jira ticket, append its key in parentheses, as in `fix: apply the booking refund (HV-123)`. Omit the suffix when the MR addresses multiple tickets or a single Jira key cannot be verified. Keep the full title within 100 characters, including the suffix. The suffix applies only to MR titles. GitLab's Draft prefix is separate.
 - Group Changes by feature, not file. Rationale only for non-obvious decisions.
 - End every Changes bullet with parenthesized links to the relevant code inside the MR's Changes view: ([scope matching](<verified MR diff line URL>); [regression cases](<verified MR diff line URL>)). Use concise descriptive labels and separate links with semicolons. Link to the exact changed row using the procedure below. Use a file anchor only when the bullet describes a whole file or GitLab cannot render a line link. Label that link as a file diff. Use an anchored commit diff only when no MR exists. Whole MR/commit pages do not satisfy a code reference. Do not use repository blob links or create GitLab Snippets. If the change is not pushed or an anchor cannot be verified, use a clearly labelled placeholder; never invent URLs, commits or anchors, and never push to make a link available.
 - Testing states expected outcomes, not just "ran tests".
@@ -104,7 +104,7 @@ Keep the structure above; shift the stress:
 - Put screenshots, GIFs and PDF-page placeholders directly beneath the related Changes bullet or group, before the next unrelated change. Use a captioned Markdown table, with side-by-side columns when useful; do not collect visuals in a separate Screenshots or PDF previews section. Check recent user-authored MRs in the project for the established layout when available.
 - Describe only this branch's commits; drop work merged in from the target.
 - Omit empty sections entirely — no "none"/"N/A" placeholder headings.
-- Reference the issue only in the Summary, with the link embedded inline. Take the tracker's URL shape from the project's own docs or an existing MR; never invent a host. Do not put the issue in Related MRs.
+- In the MR body, reference the issue only in the Summary, with the link embedded inline. Take the tracker's URL shape from the project's own docs or an existing MR; never invent a host. Do not put the issue in Related MRs.
 - Related MRs section: include for split features; use explicit key-value bullets such as `- Backend: https://<verified-host>/<project>/-/merge_requests/<id>` and `- Base: <verified MR URL>`. Keep the label outside the URL; do not use `[Backend](URL)` as the entire bullet. Use verified URLs when available and labelled placeholders otherwise. Never fabricate a URL. Keep it last.
 
 ## GitLab Changes links
@@ -120,7 +120,7 @@ GitLab references: [diff versions API](https://docs.gitlab.com/api/merge_request
 
 1. Get the branch and resolve the target using the precedence above. Ask only when the parent or target cannot be resolved from the session, work note or MR.
 2. Enumerate scope with the commands above; exclude merged-in work (`git log --merges` to spot it). When an MR is supplied, use its actual target and head commit. Read the relevant diff and source and verify each reference targets the relevant code through a line or file anchor inside that MR.
-3. Classify the dominant change type to set emphasis; read commit-msg and apply its subject rules to the title.
+3. Classify the dominant change type and verify the Jira scope from the request, work note, or MR. Apply the title rule above.
 4. Draft the title, then Summary / Changes / Testing. Check deployment configuration and work notes for required follow-up and add a Deployment checklist when needed.
 5. Check the work note for split-feature phases; if any, add a Related MRs section (last) with key-value bullets and verified URLs or placeholders.
 6. Print raw markdown in one fenced code block.
