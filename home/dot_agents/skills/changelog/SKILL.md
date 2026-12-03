@@ -11,8 +11,9 @@ Write one release entry to `<workspace-root>/.notes/changelog/v<VERSION>-release
 
 1. Use the requested release range. When only the target release is given, find the preceding reachable release tag. Prefer the published tag if the local tag points elsewhere.
 2. Read the commits and relevant diffs for the released repositories. If a release pins components through submodules, compare their recorded commits at the two release points.
-3. Make an internal checklist of user-visible outcomes before drafting. Check the shipped diffs and relevant tickets or work notes. Include changes to PDFs, emails, and exports alongside screen and workflow changes.
-4. Group related backend and frontend changes into concise bullets. After shortening, check that each meaningful outcome is named in the final draft or deliberately omitted with a reason. Keep the checklist and omission reasons out of the release entry.
+3. Build an internal checklist by Jira ticket. Follow issue keys in shipped commits, merged requests, and work notes. Read the ticket summary, description, and relevant clarifications to identify the outcome and its audience. Confirm the outcome against the tagged code or pinned component diff. A ticket's status or fix version alone does not establish that it shipped.
+4. Write one concise item per distinct user-facing outcome. Combine the backend, portal, PDF, email, and export changes that deliver the same ticket outcome. Combine related tickets when they describe one workflow; split a large ticket when it changes separate user tasks. Place each outcome once in the appropriate category.
+5. Include verified user-facing changes that have no Jira ticket under their feature or workflow. Do not invent an issue association. Check the final draft against the checklist for omissions, duplicates, and deferred requirements. Keep the ticket mapping and omission reasons out of the release entry.
 
 Omit internal implementation, maintenance, CI, and test changes unless they visibly affect users.
 
