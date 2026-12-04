@@ -19,6 +19,7 @@ cut. A reviewer opens the diff for detail — the body orients, it does not tran
 
 - Target: honour an explicit user target; otherwise use an existing MR's actual target. For a new MR in a multi-ticket session, use the preceding ticket's branch in that repo, as recorded in the work note/session. The first ticket uses the project's release/variant base, falling back to `git symbolic-ref --short refs/remotes/origin/HEAD`. If the preceding branch has merged, verify its work is in the merge target and use that target. Include the verified parent MR under Related MRs for stacked work.
 - Scope: `git log <target>..HEAD --no-merges` + `git diff <target> --stat`.
+- Cover the combined outcome of all reviewable commits in the MR. Group Changes by feature.
 - Print the whole body in one fenced code block (``` ``` ```) so it is copyable. No preamble, no file writing.
 - No file/line counts — reviewers see those in the UI.
 

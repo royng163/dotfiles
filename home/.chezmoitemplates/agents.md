@@ -26,6 +26,10 @@ Read the task and trace the code it touches first, then stop at the first rung t
 - Never include ticket references in branch names. Describe the change, for example `feat/sbs-autopay`.
 - Run `git add` and `git commit` (including `--amend`) only when the user asks for that commit.
   Otherwise leave changes unstaged, report the state, and stop. Never run `git push`.
+- Plan larger changes as ordered, independently reviewable commits with a focused purpose and
+  a check for each. Keep tightly coupled changes together. When committing is authorized, put
+  the commits for the same MR scope on one branch in dependency order and merge them through
+  one MR per repository. Follow the existing stacking rule for separate ticket scopes.
 - Branch and worktree creation is fine.
 - Use the repo's primary checkout for new tasks. Create a separate worktree only when existing
   uncommitted changes from other work need isolation, or the user explicitly requests one.
