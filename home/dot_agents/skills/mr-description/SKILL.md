@@ -1,7 +1,7 @@
 ---
 name: mr-description
 description: >
-  Generate a conventional MR title with a Jira key suffix for single-ticket MRs, then
+  Generate a conventional MR title with a Jira suffix for one ticket or a verified duplicate pair, then
   Summary / Changes / Testing, plus a deployment checklist when needed. Changes grouped by feature with rationale only
   when non-obvious; Testing gives steps with expected outcomes. Emphasis adapts to change
   type. Diffs against the intended MR target. Prints raw
@@ -20,13 +20,14 @@ cut. A reviewer opens the diff for detail — the body orients, it does not tran
 - Target: honour an explicit user target; otherwise use an existing MR's actual target. For a new MR in a multi-ticket session, use the preceding ticket's branch in that repo, as recorded in the work note/session. The first ticket uses the project's release/variant base, falling back to `git symbolic-ref --short refs/remotes/origin/HEAD`. If the preceding branch has merged, verify its work is in the merge target and use that target. Include the verified parent MR under Related MRs for stacked work.
 - Scope: `git log <target>..HEAD --no-merges` + `git diff <target> --stat`.
 - Cover the combined outcome of all reviewable commits in the MR. Group Changes by feature.
+- Keep MR status wording out of the description, including Related MRs labels.
 - Print the whole body in one fenced code block (``` ``` ```) so it is copyable. No preamble, no file writing.
 - No file/line counts — reviewers see those in the UI.
 
 ## Structure
 
 ```
-<type>(<optional scope>): <description> (<Jira key for a single-ticket MR>)
+<type>(<optional scope>): <description> (<Jira key or verified duplicate pair, when applicable>)
 
 ## Summary
 <1-2 sentences: what this does and why. Lead with the outcome. Embed the issue link inline here, e.g. "... ([ABC-366](<tracker-url>/ABC-366)).">
@@ -48,14 +49,13 @@ cut. A reviewer opens the diff for detail — the body orients, it does not tran
 
 ## Related MRs
 - Backend: <backend MR URL>
-- Admin: <admin MR URL>
-- Client: <client MR URL>
+- Admin portal: <admin portal MR URL>
+- Client portal: <client portal MR URL>
 ```
 
 Omit any section that would be empty — never print a heading followed by "none" or
 "N/A". Summary and Changes are always present; Testing appears only when there is
-something to say. Reference the Jira ticket in the Summary with the link embedded
-inline. Add a Related MRs section when the feature spans repos or surfaces — if the
+something to say. Link the Jira ticket inline in the Summary. If the title names a duplicate pair, link both tickets. Add a Related MRs section when the feature spans repos or surfaces — if the
 project keeps work notes, check the feature's note for which surfaces it touched.
 Use verified URLs when available, otherwise a labelled placeholder (e.g. `Backend:
 <backend MR URL>`); never ask for or invent URLs. Omit the section when the work stands alone.
@@ -80,8 +80,8 @@ instructions need more space. If it does not fit, cut content
 Never include: restatements of the title, mechanism detail the diff already shows, measurement
 dumps or tables, or a bullet a reader could infer from another bullet.
 
-When creating the MR, open it as a draft (`glab mr create --draft`) and assign no reviewers; the
-author marks it ready and picks them.
+Set draft status when creating the MR with `glab mr create --draft` or a `Draft:` title prefix.
+Leave reviewer selection and marking it ready to the author. [GitLab draft merge requests](https://docs.gitlab.com/user/project/merge_requests/drafts/)
 
 ## Emphasis by change type
 
@@ -94,19 +94,19 @@ Keep the structure above; shift the stress:
 
 ## Rules
 
-- Title: read [commit-msg](../commit-msg/SKILL.md) and use its conventional subject format. Choose the type from the MR's complete branch diff against its target. If the MR addresses exactly one verified Jira ticket, append its key in parentheses, as in `fix: apply the booking refund (HV-123)`. Omit the suffix when the MR addresses multiple tickets or a single Jira key cannot be verified. Keep the full title within 100 characters, including the suffix. GitLab's Draft prefix is separate.
+- Title: read [commit-msg](../commit-msg/SKILL.md) and use its conventional subject format. Choose the type from the MR's complete branch diff against its target. Append one verified Jira key in parentheses for a single-ticket MR, as in `fix: apply the booking refund (HV-123)`. If the MR addresses two verified duplicate tickets for the same change, include both keys in one pair of parentheses, as in `fix: apply the booking refund (HV-123, HV-456)`. Omit the suffix for other multi-ticket MRs or when the key or duplicate relationship cannot be verified. Keep the full title within 100 characters, including the suffix.
 - Group Changes by feature, not file. Rationale only for non-obvious decisions.
 - End every Changes bullet with parenthesized links to the relevant code inside the MR's Changes view: ([scope matching](<verified MR diff line URL>); [regression cases](<verified MR diff line URL>)). Use concise descriptive labels and separate links with semicolons. Link to the exact changed row using the procedure below. Use a file anchor only when the bullet describes a whole file or GitLab cannot render a line link. Label that link as a file diff. Use an anchored commit diff only when no MR exists. Whole MR/commit pages do not satisfy a code reference. Do not use repository blob links or create GitLab Snippets. If the change is not pushed or an anchor cannot be verified, use a clearly labelled placeholder; never invent URLs, commits or anchors, and never push to make a link available.
 - Testing states expected outcomes, not just "ran tests".
 - Use Markdown links for Changes references and backticks for deployment commands; keep paths and symbols elsewhere in the body plain.
 - Include a Deployment checklist only for manual follow-up beyond existing automation. Check source, deployment configuration and work notes. Omit migration execution or confirmation when startup already applies migrations; omit the section when automation covers every step. Use unchecked Markdown checkboxes with the required timing/order, verified command or step, and expected result. Never invent commands or execute them while generating the description.
-- For frontend UI changes, attach a relevant screenshot/GIF when authorized to create or update the MR. Reuse verified evidence that matches the branch, or capture it with browser-check. For a prose-only draft, use a placeholder instead of uploading. If evidence is unavailable, state what is missing; never invent an attachment URL.
+- For frontend UI changes, attach a relevant screenshot/GIF when authorized to create or update the MR. Reuse verified evidence that matches the branch, or capture it with browser-check. For a description-only request, use a placeholder instead of uploading. If evidence is unavailable, state what is missing; never invent an attachment URL.
 - For PDF layout changes, include visible placeholders identifying representative PDF pages for review.
 - Put screenshots, GIFs and PDF-page placeholders directly beneath the related Changes bullet or group, before the next unrelated change. Use a captioned Markdown table, with side-by-side columns when useful; do not collect visuals in a separate Screenshots or PDF previews section. Check recent user-authored MRs in the project for the established layout when available.
 - Describe only this branch's commits; drop work merged in from the target.
 - Omit empty sections entirely — no "none"/"N/A" placeholder headings.
-- In the MR body, reference the issue only in the Summary, with the link embedded inline. Take the tracker's URL shape from the project's own docs or an existing MR; never invent a host. Do not put the issue in Related MRs.
-- Related MRs section: include for split features; use explicit key-value bullets such as `- Backend: https://<verified-host>/<project>/-/merge_requests/<id>` and `- Base: <verified MR URL>`. Keep the label outside the URL; do not use `[Backend](URL)` as the entire bullet. Use verified URLs when available and labelled placeholders otherwise. Never fabricate a URL. Keep it last.
+- In the MR body, put Jira links only in the Summary, embedded inline. Take the tracker's URL shape from the project's own docs or an existing MR; never invent a host. Do not put the issue in Related MRs.
+- Related MRs section: use the fixed labels `Backend`, `Admin portal`, and `Client portal` for related surfaces, in that order. List only the relevant surfaces. Put the label before the verified URL or labelled placeholder in each bullet, as in `- Backend: <backend MR URL>`. Use `Base` for a verified stacked parent. Keep the section last.
 
 ## GitLab Changes links
 
