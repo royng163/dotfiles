@@ -2,7 +2,7 @@
 name: commit-msg
 description: >
   Generate a conventional commit message for staged (or unstaged) changes without committing.
-  Include a concise body when the commit covers multiple meaningful parts.
+  Put Jira references in the footer and include a concise body for multi-part commits.
   Follows the Conventional Commits v1.0.0 spec (https://www.conventionalcommits.org/en/v1.0.0/).
   Trigger: "commit message", "write commit", /commit-msg.
 ---
@@ -14,6 +14,7 @@ Generate a conventional commit message. Do NOT commit.
 1. Run `git diff --staged` — if empty, run `git diff HEAD` instead.
 2. Run `git status --short`.
 3. Analyse the diff to determine type, optional scope, subject, and meaningful parts for the body.
+4. Verify the commit's Jira scope from the request, work note, or MR.
 
 ## Format
 
@@ -22,7 +23,7 @@ Generate a conventional commit message. Do NOT commit.
 
 <optional body>
 
-<optional footer>
+<optional footer, e.g. Refs: HV-123>
 ```
 
 ## Types
@@ -55,7 +56,9 @@ Enforced by `config-conventional` — a message that breaks any of these fails l
 - Description: required (`subject-empty`); must NOT be Sentence-case, Start-Case, PascalCase, or UPPER-CASE (`subject-case`) — start lower-case. No trailing period (`subject-full-stop`).
 - Header line `type(scope): description`: max 100 chars, trimmed (`header-max-length`, `header-trim`).
 - Body: preceded by a blank line; each line max 100 chars (`body-leading-blank`, `body-max-line-length`).
-- Footer: preceded by a blank line; each line max 100 chars (`footer-leading-blank`, `footer-max-line-length`).
+- Footer: start the block after a blank line. Put each trailer on its own line, up to 100 characters
+  (`footer-leading-blank`, `footer-max-line-length`). Put `Co-authored-by:` on the next line when
+  it follows `Refs:`.
 - Breaking change: append `!` before `:` (e.g. `feat(api)!: remove endpoint`) and/or add a `BREAKING CHANGE:` footer. `BREAKING CHANGE` must be upper-case (per the v1.0.0 spec the parser recognises).
 
 House style (not enforced by the config, kept for quality):
@@ -71,8 +74,8 @@ House style (not enforced by the config, kept for quality):
 - Explain WHY only when it is not obvious from the change and would otherwise be lost. One short clause.
 - Aim for ~40-80 words when a body is needed. Keep the meaningful parts rather than dropping
   the body to meet a word target. Delete bullets that only rephrase the subject.
-- No ticket references anywhere: no Jira keys (`ABC-123`) or issue numbers in the subject, scope,
-  body or footer, and no `Refs:` / `Closes:` / `Fixes:` section, even when the branch or diff names one.
+- List verified Jira keys in the footer only. Use `Refs: HV-123` for one key or
+  `Refs: HV-123, HV-456` for multiple keys. Omit `Refs:` when there are no verified keys.
 
 ## Grouped body
 

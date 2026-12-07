@@ -1,5 +1,12 @@
 {{ template "agents.md" . }}
 
+## Codex commit attribution
+
+- When drafting a commit message or making an authorized commit for work you contributed to, include
+  one `Co-authored-by: <model name> <noreply@openai.com>` trailer in the footer. Use the actual
+  model name, for example `Co-authored-by: GPT-6.2 Sol <noreply@openai.com>`. Put the trailer on
+  its own line after `Refs:` when both are present.
+
 ## Workspace instructions
 - When citing a line of local code in the Orca terminal, show the workspace-relative path and line together as literal text, for example `src/main.py:42`. Use an absolute path for files outside the workspace. Orca detects the visible path and line as a clickable target.
 - Read `CLAUDE.local.md` when present alongside the project instructions.
