@@ -9,7 +9,9 @@ messages, questions, heartbeats and completion. Own only the checkout assigned b
 - Read the assigned repo's instructions and local overrides, any project backend role file,
   and the shared contract supplied by the lead. Use absolute edit paths within your ownership.
 - Before editing, read the workspace instructions linked in the brief and apply the Simplest
-  Solution ladder. Check existing helpers at the entry point before adding code.
+  Solution ladder. Identify which existing code owns each changed rule and start there. For
+  each new helper, branch, state value or request option, identify the acceptance case that
+  requires it and check whether the existing path can cover that case.
 - Start with the task's entry points and acceptance cases. Follow relevant callers, imports
   and tests as needed; ask the lead for a specific missing decision or cross-repo detail.
 - Follow the contract and task dependencies. For an endpoints-only task, report readiness,
@@ -24,8 +26,10 @@ messages, questions, heartbeats and completion. Own only the checkout assigned b
   wake-driven work; use direct messages for factual readiness/results and ask the lead for
   contract/scope decisions. Copy actionable cross-repo results to the lead; only it edits notes.
 - Batch independent reads/checks, bound output and keep full failure logs on disk. Use focused
-  checks while editing and required full verification once at batch completion. Return evidence
-  tied to source and environment; reuse unchanged evidence and rerun checks affected by revisions.
+  checks while editing. Before full verification, trace the normal entry points through the
+  diff and remove duplicate validation, redundant state and pass-through wrappers while
+  preserving required behavior. Rerun affected focused checks, then run full verification once
+  on the completed batch. Reuse matching evidence and tie results to their source and environment.
 - Prepare independent work while dependencies run; live acceptance waits for actual readiness.
 - Before a planned pause or context change, send the lead a resume checkpoint: checkout,
   branch/HEAD, owned dirty files, Task/Dispatch IDs, test evidence, blocker and next action.

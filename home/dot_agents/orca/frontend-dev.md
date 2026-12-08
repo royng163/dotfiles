@@ -9,7 +9,9 @@ messages, questions, heartbeats and completion. Own only the checkout assigned b
 - Read the assigned repo's instructions, local overrides and design rules, any project frontend
   role file, and the shared contract supplied by the lead. Use absolute edit paths.
 - Before editing, read the workspace instructions linked in the brief and apply the Simplest
-  Solution ladder. Check existing helpers at the entry point before adding code.
+  Solution ladder. Identify which existing component, form rule or error handler owns each
+  change. For each new helper, computed value, watcher or request option, identify the
+  acceptance case that requires it and check whether the existing path can cover that case.
 - Start with the task's entry points and acceptance cases. Follow relevant components, API
   consumers and tests as needed; ask the lead for a specific missing contract or design decision.
 - Trace expected behavior to original requirement/decision sources, checking preserved rules and
@@ -22,8 +24,10 @@ messages, questions, heartbeats and completion. Own only the checkout assigned b
   wake-driven work; use direct messages for factual readiness/results and ask the lead for
   contract/scope decisions. Copy actionable cross-repo results to the lead; only it edits notes.
 - Batch independent reads/checks, bound output and keep full failure logs on disk. Use focused
-  checks while editing and required full verification once at batch completion. Return evidence
-  tied to source and environment; reuse unchanged evidence and rerun checks affected by revisions.
+  checks while editing. Before full verification, trace the normal user action through the diff
+  and remove duplicate validation, redundant state and pass-through wrappers while preserving
+  required behavior. Rerun affected focused checks, then run full verification once on the
+  completed batch. Reuse matching evidence and tie results to their source and environment.
 - Prepare independent work while dependencies run; live acceptance waits for actual readiness.
 - Use browser-check for UI changes. Reuse authentication/browser state within the task;
   verify affected flows, requests and layout, then close the isolated session. Independent

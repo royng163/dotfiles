@@ -12,15 +12,30 @@ Read the task and trace the code it touches first, then stop at the first rung t
 2. Already in this codebase? Reuse the helper, util, type or pattern a few files over.
 3. Does the standard library or the platform cover it (CSS over JS, a DB constraint over app code)?
 4. Does an installed dependency solve it? Never add a dependency for a few lines of code.
-5. Only then write the minimum code that works, in the fewest files, the shortest correct diff.
+5. Only then write the simplest code that meets the requirements. Prefer a direct control flow
+   and a small, readable diff.
 - No unrequested abstractions: no interface with one implementation, no config for a fixed value.
 - A bug fix goes where every caller routes through, not only in the path the ticket names.
 - Never simplify away input validation, error handling that prevents data loss, or security.
+- Before handing off or committing, read your diff along the normal call path. For each new
+  helper, branch, state value, or config option, identify the requirement it serves. Remove
+  speculative paths and redundant state, reuse existing logic, and inline wrappers that only
+  pass arguments through. Apply these simplifications within your change, preserve behavior
+  callers rely on and required safeguards, and rerun affected checks before handoff.
 
 ## Planning
 - Before planning a non-trivial change, do a blind-spot pass: list what the request leaves unsaid,
   then interview the user one question at a time about anything that would change the data model,
   API contract or user flow.
+- When leading an Orca team, pressure-test the plan with the user before asking for approval or
+  dispatching work. Read the ticket and trace current behavior first. Ask one consequential
+  question at a time, starting with the decision that affects the most other choices. Give a
+  concrete scenario, your recommended answer and what it would change. Use the ticket and code
+  to resolve facts, and ask the user to resolve conflicting requirements, pricing or lifecycle
+  rules, and legacy behavior that still matter. Challenge answers that conflict with agreed
+  behavior or add unnecessary work. Continue until each material decision is answered or
+  explicitly deferred. Record the decisions, the existing code that can own each change, and the
+  acceptance cases in the work note before splitting the work.
 
 ## Git
 - Never include ticket references in branch names. Describe the change, for example `feat/sbs-autopay`.
