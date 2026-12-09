@@ -3,7 +3,7 @@ name: mr-description
 description: >
   Generate a conventional MR title with a Jira suffix for one ticket or a verified duplicate pair, then
   Summary / Changes / Testing, plus a deployment checklist when needed. Changes grouped by feature with rationale only
-  when non-obvious; Testing gives steps with expected outcomes. Emphasis adapts to change
+  when non-obvious. Testing gives steps with expected outcomes and lists new test cases. Emphasis adapts to change
   type. Diffs against the intended MR target. Prints raw
   markdown in a code block so it is copyable.
   Trigger: "write MR", "PR body", "summarize branch", /mr.
@@ -44,6 +44,9 @@ cut. A reviewer opens the diff for detail — the body orients, it does not tran
 - <command / step> → <expected outcome>
 <Backend: at most 2 lines of example output.>
 
+### New test cases
+- <scenario> → <expected behavior>
+
 ## Deployment checklist
 - [ ] After deployment: <required command or manual step> → <expected result>
 
@@ -62,8 +65,8 @@ Use verified URLs when available, otherwise a labelled placeholder (e.g. `Backen
 
 ## Length budget
 
-Hard caps, not aspirations. Whole body **under ~150 words**, except when required deployment
-instructions need more space. If it does not fit, cut content
+Keep the whole body **under ~150 words**. Required deployment steps and the full list of added
+test cases may extend the budget. If it does not fit, cut content
 — do not compress by removing spaces or merging unrelated points into one bullet.
 
 - Summary: **one sentence.** A second is allowed only for a fix that needs symptom + cause.
@@ -73,7 +76,8 @@ instructions need more space. If it does not fit, cut content
 - Rationale: only for a decision a reviewer would question, and ~8 words max.
 - Area headings: only with 2+ genuinely distinct areas **and** more than 4 bullets. Otherwise
   just list bullets with no heading.
-- Testing: 1-3 bullets, ~12 words each.
+- Testing commands and manual checks: 1-3 bullets, ~12 words each. Give each new test case
+  one short bullet separately.
 - One bullet per user-facing behaviour or decision, not per field/column/method/file. Name the
   shape ("Members + Equipment sheets"), not the contents.
 
@@ -97,7 +101,10 @@ Keep the structure above; shift the stress:
 - Title: read [commit-msg](../commit-msg/SKILL.md) and use its conventional subject format. Choose the type from the MR's complete branch diff against its target. Append one verified Jira key in parentheses for a single-ticket MR, as in `fix: apply the booking refund (HV-123)`. For two verified duplicate tickets in the same Jira project, write the shared project prefix once without a hyphen and separate the numbers with a slash, as in `fix: apply the booking refund (HV123/234)` for `HV-123` and `HV-234`. For duplicates across projects, separate the full keys with a slash. Omit the suffix for other multi-ticket MRs or when the key or duplicate relationship cannot be verified. Keep the full title within 100 characters, including the suffix.
 - Group Changes by feature, not file. Rationale only for non-obvious decisions.
 - End every Changes bullet with parenthesized links to the relevant code inside the MR's Changes view: ([scope matching](<verified MR diff line URL>); [regression cases](<verified MR diff line URL>)). Use concise descriptive labels and separate links with semicolons. Link to the exact changed row using the procedure below. Use a file anchor only when the bullet describes a whole file or GitLab cannot render a line link. Label that link as a file diff. Use an anchored commit diff only when no MR exists. Whole MR/commit pages do not satisfy a code reference. Do not use repository blob links or create GitLab Snippets. If the change is not pushed or an anchor cannot be verified, use a clearly labelled placeholder; never invent URLs, commits or anchors, and never push to make a link available.
-- Testing states expected outcomes, not just "ran tests".
+- Give the expected outcome for each test command or manual check. When the MR adds test cases,
+  list each one under **New test cases** in Testing, including each distinct new parameterized
+  scenario. Read the diff to verify the cases and describe the scenario and expected behavior
+  in one short line. Omit the list when the MR adds no new cases.
 - Use Markdown links for Changes references and backticks for deployment commands; keep paths and symbols elsewhere in the body plain.
 - Include a Deployment checklist only for manual follow-up beyond existing automation. Check source, deployment configuration and work notes. Omit migration execution or confirmation when startup already applies migrations; omit the section when automation covers every step. Use unchecked Markdown checkboxes with the required timing/order, verified command or step, and expected result. Never invent commands or execute them while generating the description.
 - For frontend UI changes, attach a relevant screenshot/GIF when authorized to create or update the MR. Reuse verified evidence that matches the branch, or capture it with browser-check. For a description-only request, use a placeholder instead of uploading. If evidence is unavailable, state what is missing; never invent an attachment URL.

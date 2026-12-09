@@ -52,17 +52,21 @@ criterion — do not pick a type from the edit's surface appearance.
 Enforced by `config-conventional` — a message that breaks any of these fails lint:
 
 - Type: required and lower-case, exactly one from the list above (`type-empty`, `type-case`, `type-enum`).
-- Scope: optional; when present, lower-case (`scope-case`). Noun (e.g. `payment`, `auth`). Never use issue IDs.
+- Scope: optional; when present, lower-case (`scope-case`).
 - Description: required (`subject-empty`); must NOT be Sentence-case, Start-Case, PascalCase, or UPPER-CASE (`subject-case`) — start lower-case. No trailing period (`subject-full-stop`).
 - Header line `type(scope): description`: max 100 chars, trimmed (`header-max-length`, `header-trim`).
 - Body: preceded by a blank line; each line max 100 chars (`body-leading-blank`, `body-max-line-length`).
 - Footer: start the block after a blank line. Put each trailer on its own line, up to 100 characters
   (`footer-leading-blank`, `footer-max-line-length`). Put `Co-authored-by:` on the next line when
   it follows `Refs:`.
-- Breaking change: append `!` before `:` (e.g. `feat(api)!: remove endpoint`) and/or add a `BREAKING CHANGE:` footer. `BREAKING CHANGE` must be upper-case (per the v1.0.0 spec the parser recognises).
+- Breaking change: append `!` before `:` (e.g. `feat(booking)!: remove legacy booking endpoint`) and/or add a `BREAKING CHANGE:` footer. `BREAKING CHANGE` must be upper-case (per the v1.0.0 spec the parser recognises).
 
 House style (not enforced by the config, kept for quality):
 
+- Scope: use a noun naming one affected feature area, such as `booking`, `quotation`, or `payment`.
+  Put repository, portal, or layer names in the subject description when they help identify the change.
+  Omit the scope when the change spans separate feature areas, as in
+  `perf: optimize admin booking and invoice list queries`.
 - Description: imperative present tense ("add" not "added"). The subject alone should convey the change.
 - **Include a short body by default for multi-part commits**, even when the subject is clear.
   Summarise distinct behavior, rule, compatibility or downstream changes, not the file count.
