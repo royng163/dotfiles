@@ -15,6 +15,8 @@ Read the task and trace the code it touches first, then stop at the first rung t
 5. Only then write the simplest code that meets the requirements. Prefer a direct control flow
    and a small, readable diff.
 - No unrequested abstractions: no interface with one implementation, no config for a fixed value.
+- For frontend styling, prefer existing CSS utility and layout classes over custom CSS.
+  Add a scoped rule when existing classes cannot express the required behavior.
 - A bug fix goes where every caller routes through, not only in the path the ticket names.
 - Never simplify away input validation, error handling that prevents data loss, or security.
 - Before handing off or committing, read your diff along the normal call path. For each new
