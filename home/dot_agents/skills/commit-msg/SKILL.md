@@ -17,6 +17,13 @@ Generate a conventional commit message. Do NOT commit.
 4. Verify the commit's Jira scope from the request, work note, or MR. For stacked branches,
    use the Jira keys assigned to the commit's own branch scope. Keep separately scoped
    follow-up tickets in the commit footers on their own branch.
+5. When the workspace requires model attribution, use the exact model that contributed
+   to the work. For Codex CLI, match `CODEX_THREAD_ID` to its rollout in the Codex
+   sessions directory and read only `turn_context.payload.model` for the relevant
+   turns. Use the verified model's display name, such as `GPT-6.2 Sol` for
+   `gpt-6.2-sol`. A family label or configured default does not identify the
+   session model. If the exact model cannot be verified, ask the user for it before
+   finalizing a required `Co-authored-by:` trailer.
 
 ## Format
 
