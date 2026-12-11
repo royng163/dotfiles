@@ -44,6 +44,11 @@ The only types `config-conventional` allows (`type-enum`); use no others:
 - `style` — formatting/whitespace; no change to code meaning
 - `test` — adds or corrects tests
 
+Classify UAT feedback by the prior expected behavior. Use `feat` for newly requested capabilities,
+including new fields in an existing report or export. Use `fix` when restoring an existing
+requirement or correcting misleading wording. Follow the project's release guidance for changelog
+categories.
+
 Behavior gate: before choosing `style`, `chore`, `docs`, `ci`, or `build`, confirm runtime behavior is
 unchanged. If any user-observable behavior changes (e.g. new options, altered defaults, different output),
 it must be `feat` / `fix` / `refactor` / `perf` instead. Test the change against the type's stated
