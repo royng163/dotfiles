@@ -14,7 +14,9 @@ Generate a conventional commit message. Do NOT commit.
 1. Run `git diff --staged` — if empty, run `git diff HEAD` instead.
 2. Run `git status --short`.
 3. Analyse the diff to determine type, optional scope, subject, and meaningful parts for the body.
-4. Verify the commit's Jira scope from the request, work note, or MR.
+4. Verify the commit's Jira scope from the request, work note, or MR. For stacked branches,
+   use the Jira keys assigned to the commit's own branch scope. Keep separately scoped
+   follow-up tickets in the commit footers on their own branch.
 
 ## Format
 
