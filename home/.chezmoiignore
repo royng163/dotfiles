@@ -1,11 +1,4 @@
-{{/* Patterns match the TARGET path. This file is always treated as a template.
-     Under WSL .chezmoi.os is "linux", so the WSL kernel string is what tells it
-     apart from a real Linux desktop. */}}
-{{- $wsl := contains "microsoft" (lower (index .chezmoi.kernel "osrelease" | toString)) }}
-
-.codex/hooks/wakatime-sync.sh
-Library/LaunchAgents/com.royng.aitime.plist
-.local/bin/subl
+{{/* Patterns match the TARGET path. This file is always treated as a template. */}}
 
 {{- if eq .chezmoi.os "windows" }}
 {{/* Windows is a daily machine, not a dev box: terminal setup only. */}}
@@ -13,24 +6,11 @@ Library/LaunchAgents/com.royng.aitime.plist
 .codex
 .agents
 .config/bat
-.wakatime.cfg
 .chezmoiscripts/unix/**
 {{- else }}
 .chezmoiscripts/windows/**
 AppData
 Documents
-{{- end }}
-
-{{- if or (eq .chezmoi.os "windows") $wsl }}
-.config/zed
-{{- end }}
-
-{{- if not (hasKey . "wakatimeApiKey") }}
-.wakatime.cfg
-{{- end }}
-
-{{- if ne .chezmoi.os "darwin" }}
-Library/LaunchAgents
 {{- end }}
 
 {{- if ne .chezmoi.os "linux" }}

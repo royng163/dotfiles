@@ -7,7 +7,6 @@ $packages = @(
     'Starship.Starship'
     'twpayne.chezmoi'
     'Microsoft.Coreutils'
-    'ZedIndustries.Zed'
     'CoreyButler.NVMforWindows'
     'CondaForge.Miniforge3'
 )
