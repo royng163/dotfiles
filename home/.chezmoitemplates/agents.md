@@ -41,10 +41,12 @@ Read the task and trace the code it touches first, then stop at the first rung t
 
 ## Git
 - Never include ticket references in branch names. Describe the change, for example `feat/sbs-autopay`.
-- Run `git add` and `git commit` (including `--amend`) only when the user asks for that commit.
-  Otherwise leave changes unstaged, report the state, and stop. Never run `git push`.
+- Stage changes when the user asks to prepare a commit, then stop before `git commit` and show the
+  staged diff and proposed message. Run `git commit` only after explicit approval in the same
+  turn; "start", "next", or "prepare" does not authorize the commit. Never run `git push`.
 - Plan larger changes as ordered, independently reviewable commits with a focused purpose and
-  a check for each. Keep tightly coupled changes together. When committing is authorized, put
+  a check for each. Each commit builds and passes its checks on its own; no commit depends on a
+  later one. Keep tightly coupled changes together. When committing is authorized, put
   the commits for the same MR scope on one branch in dependency order and merge them through
   one MR per repository. Follow the existing stacking rule for separate ticket scopes.
 - Branch and worktree creation is fine.

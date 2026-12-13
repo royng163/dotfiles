@@ -8,6 +8,11 @@
       "type": "stdio",
       "command": "sh",
       "args": [{{ printf "%s/.agents/mcp-servers/patchright" .chezmoi.homeDir | toJson }}]
+    },
+    "codegraph": {
+      "type": "stdio",
+      "command": "codegraph",
+      "args": ["serve", "--mcp"]
     }
   }
 }

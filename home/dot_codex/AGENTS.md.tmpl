@@ -11,3 +11,14 @@
 - When citing a line of local code in the Orca terminal, show the workspace-relative path and line together as literal text, for example `src/main.py:42`. Use an absolute path for files outside the workspace. Orca detects the visible path and line as a clickable target.
 - Read `CLAUDE.local.md` when present alongside the project instructions.
 - Imported Claude memories are local reference material under `~/.codex/imported/claude-memory/`; consult the matching project when resuming older work.
+
+<!-- CODEGRAPH_START -->
+## CodeGraph
+
+In repositories indexed by CodeGraph (a `.codegraph/` directory exists at the repo root), reach for it BEFORE grep/find or reading files when you need to understand or locate code:
+
+- **MCP tool** (when available): `codegraph_explore` answers most code questions in one call — the relevant symbols' verbatim source plus the call paths between them, including dynamic-dispatch hops grep can't follow. Name a file or symbol in the query to read its current line-numbered source. If it's listed but deferred, load it by name via tool search.
+- **Shell** (always works): `codegraph explore "<symbol names or question>"` prints the same output.
+
+If there is no `.codegraph/` directory, skip CodeGraph entirely — indexing is the user's decision.
+<!-- CODEGRAPH_END -->
