@@ -34,7 +34,7 @@ cut. A reviewer opens the diff for detail — the body orients, it does not tran
 
 ## Changes
 **<Area>**
-- <what changed> ([<change label>](<verified GitLab diff URL>); [<other change label>](<verified GitLab diff URL>))
+- <what changed> ([<change label>](<verified GitLab diff URL>), [<other change label>](<verified GitLab diff URL>))
 
 | <changed screen or PDF page> |
 |---|
@@ -43,7 +43,7 @@ cut. A reviewer opens the diff for detail — the body orients, it does not tran
 ## Testing
 - <command / step> → <expected outcome>
 <Backend: at most 2 lines of example output.>
-- `path/to/test_file.ext`
+- [`path/to/test_file.ext`](<verified GitLab file diff URL>)
   - <scenario> → <expected behavior>
 
 ## Deployment checklist
@@ -99,13 +99,16 @@ Keep the structure above; shift the stress:
 
 - Title: read [commit-msg](../commit-msg/SKILL.md) and use its conventional subject format. Choose the type from the MR's complete branch diff against its target. Append one verified Jira key in parentheses for a single-ticket MR, as in `fix: apply the booking refund (HV-123)`. For two verified duplicate tickets in the same Jira project, write the shared project prefix once without a hyphen and separate the numbers with a slash, as in `fix: apply the booking refund (HV123/234)` for `HV-123` and `HV-234`. For duplicates across projects, separate the full keys with a slash. Omit the suffix for other multi-ticket MRs or when the key or duplicate relationship cannot be verified. Keep the full title within 100 characters, including the suffix.
 - Group Changes by feature, not file. Rationale only for non-obvious decisions.
-- End every Changes bullet with parenthesized links to the relevant code inside the MR's Changes view: ([scope matching](<verified MR diff line URL>); [regression cases](<verified MR diff line URL>)). Use concise descriptive labels and separate links with semicolons. Link to the exact changed row using the procedure below. Use a file anchor only when the bullet describes a whole file or GitLab cannot render a line link. Label that link as a file diff. Use an anchored commit diff only when no MR exists. Whole MR/commit pages do not satisfy a code reference. Do not use repository blob links or create GitLab Snippets. If the change is not pushed or an anchor cannot be verified, use a clearly labelled placeholder; never invent URLs, commits or anchors, and never push to make a link available.
-- Give the expected outcome for each test command or manual check. List new cases directly
-  under **Testing**. Use one bullet with the exact repository-relative path of each test
-  file that adds cases, even when there is only one file. Nest one short bullet for each
-  new case under its file, including each distinct new parameterized scenario and its
-  expected behavior. Verify the paths and cases against the diff.
-- Use Markdown links for Changes references and backticks for deployment commands; keep paths and symbols elsewhere in the body plain.
+- End every Changes bullet with one pair of parentheses around all its code links. Separate links with a comma and a space, as in ([Autopay](<verified MR diff line URL>), [submission](<verified MR diff line URL>)). Keep each label concise and independently clickable.
+- Link to the exact changed row in the MR's Changes view using the procedure below. Use a file anchor only when the bullet describes a whole file or GitLab cannot render a line link. Label that link as a file diff. Use an anchored commit diff only when no MR exists. Whole MR/commit pages do not satisfy a code reference. Do not use repository blob links or create GitLab Snippets. If the change is not pushed or an anchor cannot be verified, use a clearly labelled placeholder. Never invent URLs, commits or anchors, and never push to make a link available.
+- Give the expected outcome for each test command or manual check. Under **Testing**, use
+  one bullet per test file, even for a single file. Put the exact repository-relative path
+  in backticks inside the link label. Link to that file's diff using the verified MR version
+  and file hash below. If no MR exists, use a verified commit diff. If the target cannot be
+  verified, keep the code-formatted path and mark the link unavailable.
+- Nest one short bullet for each new case under its file, including each distinct new
+  parameterized scenario and its expected behavior. Verify the paths and cases against the diff.
+- Use Markdown links for Changes references and backticks for deployment commands. Keep other paths and symbols plain outside the linked test file labels.
 - Include a Deployment checklist only for manual follow-up beyond existing automation. Check source, deployment configuration and work notes. Omit migration execution or confirmation when startup already applies migrations; omit the section when automation covers every step. Use unchecked Markdown checkboxes with the required timing/order, verified command or step, and expected result. Never invent commands or execute them while generating the description.
 - For frontend UI changes, attach a relevant screenshot/GIF when authorized to create or update the MR. Reuse verified evidence that matches the branch, or capture it with browser-check. For a description-only request, use a placeholder instead of uploading. If evidence is unavailable, state what is missing; never invent an attachment URL.
 - For PDF layout changes, include visible placeholders identifying representative PDF pages for review.
@@ -121,6 +124,7 @@ Keep the structure above; shift the stress:
 2. Pick a visible diff row whose text supports the bullet. Reuse GitLab's rendered line permalink or its `line_code` when available. To construct a link, use `/diffs?diff_id=<version_id>&file=<hash>#<hash>_<old_pos>_<new_pos>` for GitLab 18.11. The hash is SHA-1 of GitLab's diff path (`new_path`, falling back to `old_path` when blank).
 3. Initialize both counters from each unified diff hunk header. Record both counters before consuming the row. Advance only new on an addition, only old on a deletion, and both on context. Ignore the no-newline marker. The opposite-side counter can be nonzero on an addition or deletion.
 4. Verify the complete fragment resolves to the intended row in that version's patch. A bare hash selects a file. Source line numbers and repeated numbers alone do not verify a row. Recompute links against the latest published diff after a push, rebase, or retarget.
+5. For each Testing file link, verify the exact path in the same patch and use `/diffs?diff_id=<version_id>&file=<hash>#<hash>` to open the file as a whole.
 
 GitLab references: [diff versions API](https://docs.gitlab.com/api/merge_requests/#retrieve-a-merge-request-diff-version) and [line codes in 18.11](https://github.com/gitlabhq/gitlabhq/blob/v18.11.0/lib/gitlab/git.rb#L113).
 
