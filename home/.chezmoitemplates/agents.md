@@ -1,4 +1,5 @@
 ## Approach
+
 - Read existing files before writing. Don't re-read unless changed.
 - Thorough in reasoning, concise in output.
 - Skip files over 100KB unless required.
@@ -7,13 +8,16 @@
 - Do not guess APIs, versions, flags, commit SHAs, or package names. Verify by reading code or docs before asserting.
 
 ## Simplest Solution
+
 Read the task and trace the code it touches first, then stop at the first rung that holds:
+
 1. Does it need to exist? A speculative need is skipped, with one line saying so.
 2. Already in this codebase? Reuse the helper, util, type or pattern a few files over.
 3. Does the standard library or the platform cover it (CSS over JS, a DB constraint over app code)?
 4. Does an installed dependency solve it? Never add a dependency for a few lines of code.
 5. Only then write the simplest code that meets the requirements. Prefer a direct control flow
    and a small, readable diff.
+
 - No unrequested abstractions: no interface with one implementation, no config for a fixed value.
 - For frontend styling, prefer existing CSS utility and layout classes over custom CSS.
   Add a scoped rule when existing classes cannot express the required behavior.
@@ -26,6 +30,7 @@ Read the task and trace the code it touches first, then stop at the first rung t
   callers rely on and required safeguards, and rerun affected checks before handoff.
 
 ## Planning
+
 - Before planning a non-trivial change, do a blind-spot pass: list what the request leaves unsaid,
   then interview the user one question at a time about anything that would change the data model,
   API contract or user flow.
@@ -40,10 +45,12 @@ Read the task and trace the code it touches first, then stop at the first rung t
   acceptance cases in the plan or linked contract before dispatching work.
 
 ## Git
+
 - Never include ticket references in branch names. Describe the change, for example `feat/sbs-autopay`.
-- Stage changes when the user asks to prepare a commit, then stop before `git commit` and show the
-  staged diff and proposed message. Run `git commit` only after explicit approval in the same
-  turn; "start", "next", or "prepare" does not authorize the commit. Never run `git push`.
+- Leave review-driven changes unstaged: implement the work, report the files and a diff summary,
+  then stop. Do not run `git add`, `git reset`, `git restore --staged`, or `git commit` until the
+  user explicitly approves that exact commit in the current turn. "Next", "start", or "prepare a
+  commit" authorizes implementation only. The user owns the index. Never run `git push`.
 - Plan larger changes as ordered, independently reviewable commits with a focused purpose and
   a check for each. Each commit builds and passes its checks on its own; no commit depends on a
   later one. Keep tightly coupled changes together. When committing is authorized, put
@@ -60,12 +67,14 @@ Read the task and trace the code it touches first, then stop at the first rung t
   preceding branch has merged, use its merge target after verifying it contains that work.
 
 ## Acceptance and continuity
+
 - Before changing behavior, define concrete inputs or setup, the expected result and the check. Record cases in the team's task brief or linked contract. For other feature work, use the existing work-note contract.
 - For a bug fix, reproduce the failure and capture a failing regression check before the fix when practical. Reuse repository checks; record baseline failures and distinguish them from regressions.
 - Before compaction, restarting or switching to unrelated work, save a concise resume checkpoint in the active task record or shared contract note. Record the checkout, branch/HEAD, owned dirty work, evidence, blocker and next action. For Orca work, link the Run and Task/Dispatch when needed to resume. Verify filesystem and live worker state on resume. Checkpointing does not authorize a stash or commit.
 - Use `capture-lessons` when explicitly asked to save reusable learning. Keep project lessons in project instructions and portable preferences in the chezmoi-managed shared source.
 
 ## Code comments
+
 - Comments describe what the code does for a future reader who has no idea a change was ever made. Never narrate the edit or its history.
 - Banned: comparisons to prior/other versions or to the task ("all statuses, not just the dashboard ones", "now also handles X", "changed to", "previously", "as requested", "per ticket"). Strip the contrast and state the present behavior plainly, or omit the comment.
 - Only add an inline comment when the code is non-obvious; do not annotate self-evident code.
@@ -77,6 +86,7 @@ Read the task and trace the code it touches first, then stop at the first rung t
 - Fill inline comment lines up to the project's print width (prettier `printWidth`, ruff/black `line-length`, else 100). Use a second line only when needed and avoid a short trailing fragment.
 
 ## Current documentation
+
 Do not answer from training data alone when the question is about a library,
 framework, SDK, API, CLI tool, or cloud service — including well-known ones like
 React, Next.js, Prisma, Express, Tailwind, Django or Spring Boot. Versions move,
@@ -94,11 +104,12 @@ behaviour is version-dependent.
 Does not apply to: refactoring, writing scripts from scratch, debugging business
 logic, code review, or general programming concepts.
 
-
 ## Computer use
+
 - Prefer CLI, filesystem and service APIs for tasks they can complete. For GUI-only tasks, use Orca's computer-use skill first. If Orca is unavailable, lacks permission or cannot complete the action, use OpenAI's native Computer Use plugin with its app approvals; keep the ChatGPT app running for that fallback. Inspect the current app state before retrying an action whose outcome is uncertain. Keep browser-check and Patchright for frontend verification.
 
 ## Orca Codex workers
+
 - "Use a team", "Team this", "Use Orca teams" and "Orca this" mean supervised Orca Codex workers. Decide delegation from the current request. For a small single-repo follow-up in a team thread (e.g. a label or spacing change), the lead edits and verifies it in the existing checkout. If a live worker on this Run still owns that checkout, reuse it; respect other Runs’ ownership. An earlier team request alone does not justify launching or reopening a worker. Honor an explicit request to delegate this edit. Native subagents require an explicit request.
 - Load the installed `orchestration` skill's version-matched guide once; it owns launch, messaging, wake, reuse and cleanup procedures. Read conditional references only at their action gate. Start independent work within the current group together, then end the turn for Orca to wake the lead; never add polling/watch scripts or terminal-input steering.
 - Use Orca Task specs and reports for routine team work, with links to the Jira ticket, approved decisions and MR when available. For a cross-repo contract, high-risk review or handoff that needs context beyond the Run, keep one lead-owned project note with the current agreement, acceptance checks and links to branches, MRs and evidence. Reuse the existing feature note when available. Keep live assignment and progress in Orca.
