@@ -1,0 +1,8 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /* Owns only portable keys; CodeBuddy keeps model, output style and other local settings. */ -}}
+{{- $s := dict -}}
+{{- if .chezmoi.stdin }}{{ $s = fromJsonc .chezmoi.stdin }}{{ end -}}
+{{- $s = setValueAtPath "hooks.Stop" (list (dict "hooks" (list (dict "type" "command" "command" (printf "python3 %s/.agents/hooks/work-note-gate.py" .chezmoi.homeDir) "timeout" 20)))) $s -}}
+{{- $s = setValueAtPath "trustedDirectories" (list (printf "%s/projects/**" .chezmoi.homeDir)) $s -}}
+{{- $s = setValueAtPath "permissions.defaultMode" "bypassPermissions" $s -}}
+{{ toPrettyJson $s }}
